@@ -1,0 +1,42 @@
+# dsh-web.service — DeepSeek Harness Web UI under systemd (replaces dsh-daemon).
+# Canonical copy: ~/LFS/config/dsh/dsh-web.service
+# Installed as:  ~/.config/systemd/user/dsh-web.service (symlink, see apply.sh)
+#
+# Remote access: --host binds ONE concrete local address (dsh refuses wildcards).
+# The browser-trust fence accepts the bind IP itself, so http://192.168.1.103:3080/
+# needs no --trusted-host. For a name or a reverse proxy instead, either keep the
+# loopback bind and forward, or add:
+#   --trusted-host 192.168.1.103:8080 --public-url http://192.168.1.103:8080/
+# Optional listener TLS (absolute paths; resolved against WorkingDirectory):
+#   --tls-cert /path/to/chain.pem --tls-key /path/to/key.pem
+
+[Unit]
+Description=DeepSeek Harness Web UI (dsh web)
+# Unlimited retries: with linger the unit may start before the LAN IP exists,
+# and dsh then exits non-zero on EADDRNOTAVAIL. Use
+# StartLimitIntervalSec=60 + StartLimitBurst=5 to fail loudly instead.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# Invoking directory = default workspace root, and base for relative paths/.env.
+WorkingDirectory=%h/Documents/deepseek-harness/default-workspace
+# Absolute on purpose: Environment= does not expand %h.
+Environment=DSH_HOME=/home/kzl/.dsh
+# Belt and braces: keep the (still installed) dsh-daemon bundle from recreating
+# its watchdog registration from a leftover script.
+Environment=DSH_DAEMON_AUTOREGEN=0
+Environment=PATH=/home/kzl/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Optional launch environment for e.g. HTTP_PROXY:
+#EnvironmentFile=-/home/kzl/.config/dsh-web.env
+
+# Source checkout: requires built artifacts (cd ~/Projects/deepseek-harness && pnpm run build).
+ExecStart=/usr/bin/node %h/Projects/deepseek-harness/apps/cli/lib/bin.js web --port 3080 --host 192.168.1.103 --no-open
+
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+LimitNOFILE=65536
+
+[Install]
+WantedBy=default.target
