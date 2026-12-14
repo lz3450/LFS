@@ -5,7 +5,7 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 unit_dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 mkdir -p "$unit_dir"
-ln -vrsf "$here/dsh-web.service" "$unit_dir/dsh-web.service"
+cp -vf "$here/dsh-web.service" "$unit_dir/dsh-web.service"
 systemctl --user daemon-reload
 systemctl --user enable dsh-web.service
 systemctl --user restart dsh-web.service
