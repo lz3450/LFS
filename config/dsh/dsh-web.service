@@ -18,8 +18,8 @@ Environment=DSH_HOME=/home/kzl/.dsh
 # Optional launch environment for e.g. HTTP_PROXY:
 #EnvironmentFile=-/home/kzl/.config/dsh-web.env
 
-# Source checkout: requires built artifacts (cd ~/Projects/deepseek-harness && pnpm run build).
-ExecStart=/usr/bin/node %h/Projects/deepseek-harness/apps/cli/lib/bin.js web --port 3080 --host 127.0.0.1 --no-open
+# Source checkout: requires built artifacts (cd ~/Projects/dsh && pnpm run build).
+ExecStart=/usr/bin/node %h/Projects/dsh/apps/cli/lib/bin.js web --port 3080 --host 127.0.0.1 --no-open
 
 Restart=always
 RestartSec=5
