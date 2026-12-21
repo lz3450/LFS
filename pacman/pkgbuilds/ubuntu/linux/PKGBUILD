@@ -2,7 +2,7 @@
 
 pkgbase=linux
 pkgname=(linux linux-headers)
-pkgver=7.3.7
+pkgver=7.3.10
 pkgrel=1
 epoch=
 pkgdesc="LTS Linux Kernel"
@@ -16,8 +16,8 @@ source=(
   config
   $pkgname.install
 )
-sha256sums=('58d6dac3cb07ce4e28f2199f7c07cd32e990c7db8845454ad0bbf3b7f7cc1f4d'
-            '6bde69bdc060ee8fbae79477eacd41b3f6fee7423339e3f2cfa438bd7f7075c5'
+sha256sums=('510bb1cd30b79f6e259464faa9738e548d5221222db4bc202ce19c9786c950fe'
+            '19f542815d767913fa4d6e2c8d2fe92d50d43d9a22101dde1b4d860963689ec9'
             '77f35b9ba35a61ced1d882d8c94a7af3cc38cdfffbd663d4ffeb335a54ffb17c')
 
 export LOCALVERSION="-KZL"

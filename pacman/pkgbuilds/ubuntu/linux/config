@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/x86 7.3.7 Kernel Configuration
+# Linux/x86 7.3.10 Kernel Configuration
 #
 CONFIG_CC_IS_GCC=y
 CONFIG_AS_IS_GNU=y
@@ -5253,7 +5253,6 @@ CONFIG_IRQ_MSI_LIB=y
 #
 # CONFIG_GENERIC_PHY is not set
 # CONFIG_PHY_CAN_TRANSCEIVER is not set
-# CONFIG_PHY_GOOGLE_USB is not set
 # CONFIG_USB_LGM_PHY is not set
 # CONFIG_PHY_NXP_TJA1145 is not set
 
